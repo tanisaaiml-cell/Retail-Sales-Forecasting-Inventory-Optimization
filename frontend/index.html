@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retail Forecasting Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <header class="hero">
+    <nav class="nav">
+      <div class="brand">StockWise</div>
+      <button id="runPipelineBtn" class="btn btn-primary">Run Pipeline</button>
+    </nav>
+    <div class="hero-content">
+      <div>
+        <p class="eyebrow">Retail Sales Forecasting & Inventory Optimization</p>
+        
+        <p class="hero-text">
+          View forecast metrics, reorder alerts, top-demand items, and report charts from your exact dataset.
+        </p>
+      </div>
+      <div class="hero-card glass">
+        <h3>System Status</h3>
+        <p id="statusText">Checking backend...</p>
+        <p class="muted">Backend API + Python ML pipeline</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="cards" id="summaryCards"></section>
+
+    <section class="grid-two">
+      <div class="panel glass">
+        <div class="panel-head">
+          <h2>Validation Metrics</h2>
+        </div>
+        <div id="metricsBox" class="metric-list"></div>
+      </div>
+      <div class="panel glass">
+        <div class="panel-head">
+          <h2>Top Forecast Items</h2>
+        </div>
+        <div id="topItemsBox" class="top-items"></div>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head">
+        <h2>Inventory Recommendations</h2>
+        <p class="muted">Top reorder alerts generated from forecast + virtual inventory logic</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Store</th>
+              <th>Item</th>
+              <th>Forecast Daily Avg</th>
+              <th>Next 90d Demand</th>
+              <th>Safety Stock</th>
+              <th>Reorder Point</th>
+              <th>Current Stock</th>
+              <th>Reorder Qty</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recommendationRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel glass">
+      <div class="panel-head">
+        <h2>Charts</h2>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card"><img src="/api/charts/sales_trend.png" alt="Sales trend chart"></div>
+        <div class="chart-card"><img src="/api/charts/store_sales.png" alt="Store sales chart"></div>
+        <div class="chart-card"><img src="/api/charts/top_items.png" alt="Top items chart"></div>
+        <div class="chart-card"><img src="/api/charts/actual_vs_predicted.png" alt="Actual vs predicted chart"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+A. PROJECT EXPLANATION
+
+This project predicts retail sales for future dates using historical sales at store-item level.
+Then it converts those future sales estimates into inventory recommendations.
+
+Simple language:
+A shop wants to know what products will sell and when to reorder them. This system helps avoid too much stock and too little stock.
+
+Technical language:
+This is a supervised forecasting and decision-support system using date-based feature engineering, regression modeling, and inventory optimization heuristics.
+
+B. SELECTED APPROACH
+
+Selected stack: Python + Pandas + Scikit-learn + Matplotlib + Streamlit
+Reason: beginner-friendly, fast to run, GitHub-ready, and practical for interviews.
+
+C. ARCHITECTURE
+Raw CSV -> Data Loading -> Time Features -> Model Training -> Validation -> Test Forecast -> Inventory Logic -> Charts + Dashboard
+
+D. INVENTORY LOGIC
+- Safety Stock = z * demand_std * sqrt(lead_time)
+- Reorder Point = forecast_daily_avg * lead_time + safety_stock
+- Reorder Qty = quarter-cycle demand - current_stock
+
+E. OUTPUTS
+- Forecast CSV
+- Inventory recommendation CSV
+- Metrics report
+- Charts
+- Streamlit dashboard
